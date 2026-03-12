@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Eliminar Evento</title></head>
+<body>
+<h1>¿Eliminar este evento?</h1>
+<p><strong>Nombre:</strong> <span th:text="${evento.nombre}"></span></p>
+<p><strong>Lugar:</strong> <span th:text="${evento.lugar}"></span></p>
+<p><strong>Fecha:</strong> <span th:text="${evento.fecha}"></span></p>
+<p><strong>Capacidad:</strong> <span th:text="${evento.capacidad}"></span></p>
+
+<form th:action="@{/eventos/eliminar/{id}(id=${evento.id})}" method="post">
+    <button type="submit" style="background:red;color:white;">SÍ, ELIMINAR</button>
+    <a th:href="@{/eventos}">Cancelar</a>
+</form>
+</body>
+</html>

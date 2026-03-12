@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Eventos</title>
+    <style>table {border-collapse: collapse; width: 100%;} th, td {border: 1px solid black; padding: 8px; text-align: center;}</style>
+</head>
+<body>
+<h1>Lista de Eventos</h1>
+<a th:href="@{/eventos/nuevo}" style="background:green;color:white;padding:10px;">➕ Agregar Nuevo Evento</a>
+<br><br>
+<table>
+    <tr>
+        <th>ID</th><th>Nombre</th><th>Lugar</th><th>Fecha</th><th>Capacidad</th><th>Acciones</th>
+    </tr>
+    <tr th:each="evento : ${eventos}">
+        <td th:text="${evento.id}"></td>
+        <td th:text="${evento.nombre}"></td>
+        <td th:text="${evento.lugar}"></td>
+        <td th:text="${evento.fecha}"></td>
+        <td th:text="${evento.capacidad}"></td>
+        <td>
+            <a th:href="@{/eventos/editar/{id}(id=${evento.id})}">✏️ Editar</a> |
+            <a th:href="@{/eventos/eliminar/{id}(id=${evento.id})}">🗑️ Eliminar</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
